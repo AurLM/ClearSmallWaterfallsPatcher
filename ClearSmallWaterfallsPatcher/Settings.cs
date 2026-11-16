@@ -27,14 +27,25 @@ namespace ClearSmallWaterfallsPatcher
             "Default=14,22,26",
         };
 
-        [SynthesisTooltip("Streams to leave completely vanilla (stream and its foam). One reference per line, as shown by the console when you click it: e.g. 00092100, or Plugin.esp:092100 for streams added by mods. The defaults are the wide waterfall sheets of Markarth.")]
+        [SynthesisTooltip("Streams to leave completely vanilla (stream and its foam). One reference per line, as shown by the console when you click it: e.g. 00092100, or Plugin.esp:092100 for streams added by mods. The defaults are small-stream models that the game uses as pieces of bigger waterfalls.")]
         public List<string> KeepVanilla = new()
         {
             "00092100",
             "000920FF",
             "00092115",
             "00092118",
+            "00084CE5",
+            "00109204",
+            "00109208",
+            "00108561",
+            "000EDB40",
+            "000DF7E1",
+            "000DF7DE",
+            "000A104E",
         };
+
+        [SynthesisTooltip("Optional: leave vanilla every small-stream model stretched wider than this (game units; the widest model is 128 at scale 1, so 250 means about twice its normal size). 0 = off.")]
+        public double KeepVanillaWiderThan = 0;
 
         [SynthesisTooltip("Tint every small stream with the colour of the water it falls into (from your final load order).")]
         public bool TintStreams = true;

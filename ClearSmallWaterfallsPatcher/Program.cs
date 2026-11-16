@@ -235,7 +235,22 @@ namespace ClearSmallWaterfallsPatcher
             if (S.ColourStyle == ColourStyle.Auto)
             {
                 var game = Directory.GetParent(dataDir.TrimEnd('\\', '/'))?.FullName ?? "";
-                enb = File.Exists(Path.Combine(game, "enbseries.ini")) || File.Exists(Path.Combine(game, "enblocal.ini"));
+                // Community Shaders forks (Open Shaders, Bottled Shaders...) can read ENB-format "Effect 11" presets, which put an
+                // enbseries.ini in the game folder without ENB itself: only count it as ENB when ENB's d3d11.dll is there and
+                // no Community Shaders-family plugin is installed
+                var enbFiles = File.Exists(Path.Combine(game, "enbseries.ini")) || File.Exists(Path.Combine(game, "enblocal.ini"));
+                var enbDll = File.Exists(Path.Combine(game, "d3d11.dll"));
+                var csDll = "";
+                try
+                {
+                    var plug = Path.Combine(dataDir, "SKSE", "Plugins");
+                    if (Directory.Exists(plug))
+                        csDll = Directory.GetFiles(plug, "*.dll").Select(Path.GetFileName)
+                            .FirstOrDefault(n => n!.Contains("Shaders", StringComparison.OrdinalIgnoreCase)) ?? "";
+                }
+                catch { }
+                enb = enbFiles && enbDll && csDll.Length == 0;
+                Log($"ENB check: enbseries/enblocal.ini {(enbFiles ? "found" : "no")}, d3d11.dll {(enbDll ? "found" : "no")}, shader plugin {(csDll.Length > 0 ? csDll : "none")}");
             }
             Log($"colour style: {(enb ? "ENB" : "vanilla / Community Shaders")}");
 
@@ -333,7 +348,13 @@ namespace ClearSmallWaterfallsPatcher
                 }
                 return false;
             }
-            var keptVanilla = refs.Values.Where(r => r.Kind == Kind.Drain && Kept(r.Key)).ToList();
+            bool TooWide(Ref r)
+            {
+                if (S.KeepVanillaWiderThan <= 0) return false;
+                var m = System.Text.RegularExpressions.Regex.Match(r.Model, @"(\d+)x(\d+)");
+                return m.Success && double.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture) * r.Scale >= S.KeepVanillaWiderThan;
+            }
+            var keptVanilla = refs.Values.Where(r => r.Kind == Kind.Drain && (Kept(r.Key) || TooWide(r))).ToList();
             foreach (var k in keptVanilla) refs.Remove(k.Key);
             Log($"kept vanilla: {keptVanilla.Count} streams");
             var bySpace = refs.Values.GroupBy(r => r.Space).ToDictionary(g => g.Key, g => g.ToList());

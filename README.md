@@ -25,7 +25,7 @@ Optional companion patcher for **Clear Small Waterfalls** (Skyrim SE/AE). It fit
 ## Settings
 | Setting | What it does |
 |---|---|
-| ColourStyle | Auto (ENB if `enbseries.ini` is in the game folder), Vanilla, or ENB |
+| ColourStyle | Auto (ENB only if ENB itself is installed; Community Shaders, Open Shaders and Bottled Shaders, Effect 11 presets included, use the vanilla / CS colours), Vanilla, or ENB |
 | EnbColours | ENB colour per area, as `Area=R,G,B`. Area can be a worldspace editor ID, a weather region editor ID, `Interior` or `Default` |
 | KeepVanilla | Streams to leave fully vanilla. Use the ref ID from the console, e.g. `00092100`, or `Plugin.esp:092100` |
 | TintStreams / FitStreamLength / HandleSplashes | Turn each part on or off |
