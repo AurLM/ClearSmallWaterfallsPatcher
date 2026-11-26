@@ -42,6 +42,8 @@ namespace ClearSmallWaterfallsPatcher
             "000DF7E1",
             "000DF7DE",
             "000A104E",
+            "001033F4",
+            "00090D19",
         };
 
         [SynthesisTooltip("Optional: leave vanilla every small-stream model stretched wider than this (game units; the widest model is 128 at scale 1, so 250 means about twice its normal size). 0 = off.")]
